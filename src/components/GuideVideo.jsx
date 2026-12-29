@@ -2,7 +2,7 @@ import { useEffect, useEffectEvent, useRef } from 'react'
 import { Link } from 'react-router'
 import { useSession } from '../hooks/useSession.js'
 import { isActive } from '../store/timerReducer.js'
-import { createPlayer } from '../utils/youtube.js'
+import { createPlayer, getContentState } from '../utils/youtube.js'
 
 export function GuideVideo() {
   const { timer, technique, video, setVideo, removeGuide, pauseTimer, syncWithVideo } = useSession()
@@ -29,14 +29,14 @@ export function GuideVideo() {
     }
   }, [videoId, setVideo])
 
-  // Sincronizzazione periodica con il player: dopo un seek la posizione restituita può non essere aggiornata
-  const isRunning = timer.status === 'running'
+  // Sincronizzazione periodica con il player: seek e annunci non sempre generano un evento affidabile
+  const isSessionActive = isActive(timer)
   useEffect(() => {
-    if (!isRunning || video.status !== 'ready') return
+    if (!isSessionActive || video.status !== 'ready') return
     const { player } = video
-    const interval = setInterval(() => handleStateChange(player.getPlayerState(), player.getCurrentTime()), 1000)
+    const interval = setInterval(() => handleStateChange(getContentState(player), player.getCurrentTime()), 1000)
     return () => clearInterval(interval)
-  }, [isRunning, video])
+  }, [isSessionActive, video])
 
   return (
     <div className="guide">
@@ -51,7 +51,7 @@ export function GuideVideo() {
       <p className="muted">
         <Link to={`/tecniche/${technique.id}`}>{technique.title}</Link>, guida di {technique.video.channel}
       </p>
-      {!isActive(timer) && (
+      {!isSessionActive && (
         <button type="button" className="chip" onClick={removeGuide}>Togli guida</button>
       )}
     </div>

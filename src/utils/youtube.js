@@ -1,4 +1,5 @@
 const TIMEOUT_MS = 15_000
+const UNSTARTED = -1
 let api
 
 function loadApi() {
@@ -13,6 +14,12 @@ function loadApi() {
     document.head.append(script)
   })
   return api
+}
+
+// Stato del contenuto: durante gli annunci l'API segnala PLAYING con la posizione dell'annuncio, non del video
+export function getContentState(player, state = player.getPlayerState()) {
+  const isAd = player.playerInfo?.progressState?.allowSeeking === false
+  return isAd ? UNSTARTED : state
 }
 
 // YouTube IFrame API: player ufficiale, nel rispetto dei termini di servizio
@@ -33,7 +40,7 @@ export function createPlayer(container, { videoId, startSeconds, onReady, onStat
           clearTimeout(timeout)
           onReady(player)
         },
-        onStateChange: ({ data }) => onStateChange(data, player.getCurrentTime()),
+        onStateChange: ({ data }) => onStateChange(getContentState(player, data), player.getCurrentTime()),
         onError,
       },
     })
