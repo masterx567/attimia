@@ -7,7 +7,7 @@ export function useTechniques() {
   useEffect(() => {
     const controller = new AbortController()
     axios
-      .get('/data/techniques.json', { signal: controller.signal })
+      .get(`${import.meta.env.BASE_URL}data/techniques.json`, { signal: controller.signal })
       .then(({ data }) => setState({ techniques: data, status: 'ready' }))
       .catch((error) => {
         if (!axios.isCancel(error)) setState({ techniques: [], status: 'error' })

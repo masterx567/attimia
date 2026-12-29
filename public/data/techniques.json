@@ -3,7 +3,7 @@
     "id": "respiro",
     "title": "Attenzione al respiro",
     "summary": "Il punto di partenza più semplice: seguire l’aria che entra e che esce.",
-    "image": "/images/respiro.svg",
+    "image": "images/respiro.svg",
     "alt": "Cerchi concentrici attorno a un sole basso sulle colline",
     "steps": [
       "Siediti comodo, con la schiena dritta ma non rigida.",
@@ -24,7 +24,7 @@
     "id": "corpo",
     "title": "Scansione del corpo",
     "summary": "L’attenzione attraversa il corpo una zona alla volta, dai piedi alla testa.",
-    "image": "/images/corpo.svg",
+    "image": "images/corpo.svg",
     "alt": "Strati di colline sovrapposte, dal chiaro allo scuro",
     "steps": [
       "Sdraiati sulla schiena, con le braccia lungo i fianchi.",
@@ -46,7 +46,7 @@
     "id": "gentilezza",
     "title": "Gentilezza amorevole",
     "summary": "Frasi di augurio rivolte prima a te, poi agli altri.",
-    "image": "/images/gentilezza.svg",
+    "image": "images/gentilezza.svg",
     "alt": "Due soli che si sovrappongono e si riflettono sull’acqua",
     "steps": [
       "Siediti e lascia che il respiro si calmi da solo.",
@@ -66,7 +66,7 @@
     "id": "camminata",
     "title": "Meditazione camminata",
     "summary": "Per chi fatica a stare fermo: ogni passo diventa il centro dell’attenzione.",
-    "image": "/images/camminata.svg",
+    "image": "images/camminata.svg",
     "alt": "Un sentiero chiaro che attraversa le colline tra gli alberi",
     "steps": [
       "Scegli un percorso breve, sicuro e tranquillo.\nTieni gli occhi aperti.",

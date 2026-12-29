@@ -26,7 +26,7 @@ export function TechniquePage() {
   return (
     <main className="page technique">
       <title>{`${technique.title} · ${SITE_NAME}`}</title>
-      <img src={technique.image} alt={technique.alt} width="640" height="400" />
+      <img src={import.meta.env.BASE_URL + technique.image} alt={technique.alt} width="640" height="400" />
       <div>
         <Link to="/tecniche">Tutte le tecniche</Link>
         <h1>{technique.title}</h1>
