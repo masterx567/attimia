@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><title>Attimia - Daniele Acunzo</title>
+<style>
+@font-face{font-family:Jost;src:url(../node_modules/@fontsource-variable/jost/files/jost-latin-wght-normal.woff2);font-weight:100 900}
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box}body{margin:0;font:23px/1.45 Jost,sans-serif;color:#17302f;-webkit-print-color-adjust:exact}
+section{width:1280px;height:720px;padding:64px 80px;break-after:page;overflow:hidden;background:#f6f2e8;position:relative}section:last-child{break-after:auto}
+h1{font-size:92px;font-weight:600;margin:0;line-height:1}h2{font-size:46px;font-weight:600;margin:0 0 32px;line-height:1.15}h3{font-size:27px;font-weight:600;margin:0 0 6px;line-height:1.2}
+p{margin:0 0 16px}a{color:#8a4b00}
+.label{font-size:17px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#8a4b00;margin:0 0 14px}
+.dark{background:linear-gradient(135deg,#2f6679,#0d2628 70%);color:#f3efe4}.dark a,.dark .label{color:#f4b65f}
+.pill{display:inline-block;background:#f3efe4;color:#17302f;font-weight:600;padding:8px 24px;border-radius:99px;margin:0}
+.cards{display:grid;gap:24px;grid-template-columns:1fr 1fr}.cards>div{background:#fff;border:1px solid #e2ddcd;border-radius:12px;padding:24px 28px}.cards p{margin:0;color:#3f5654}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;vertical-align:top;padding:10px 20px 10px 12px;border-bottom:1px solid #c5cbbf}th{font-weight:600;color:#8a4b00}
+img{display:block;border-radius:12px}.shots{display:flex;gap:24px;align-items:flex-start}.cover img{position:absolute;right:0;top:0;height:720px;border-radius:0}
+</style></head><body>
+<section class="dark cover"><img src="img/mobile-sessione.png" alt=""><div style="padding-top:90px;width:760px"><p class="label">Progetto React · start2impact</p><h1>Attimia</h1><p style="font-size:30px;margin:24px 0 40px">Un timer per meditare.<br>Il sole sorge, attraversa il cielo e tramonta mentre il tempo passa.</p><p style="margin-bottom:28px">Repository GitHub: <a href="https://github.com/masterx567/attimia">https://github.com/masterx567/attimia</a></p><p class="pill">Daniele Acunzo</p></div></section>
+<section><p class="label">L’idea</p><h2>Il paesaggio è il timer</h2><div style="display:grid;grid-template-columns:400px 1fr;gap:60px"><div><p>Chi medita non dovrebbe controllare i secondi.<br>Per questo il tempo si vede anche senza leggere i numeri: il sole sorge, a metà sessione è nel punto più alto, poi tramonta ed escono le stelle.</p><p>Alla fine suona una campana, perché chi medita ha spesso gli occhi chiusi.</p></div><img src="img/desktop-sessione.png" width="660" alt="Sessione in corso"></div></section>
+<section><p class="label">Ricerca</p><h2>Dalle app simili ho preso solo l’essenziale</h2><table><tr><th style="width:22%">App</th><th>Cosa offre</th><th style="width:42%">Cosa ho deciso</th></tr>
+<tr><td>Insight Timer</td><td>Durata, sottofondo e campane personalizzabili</td><td>Sì a sottofondo e campana finale, senza schermate di opzioni</td></tr>
+<tr><td>Medito</td><td>Timer semplice, meditazioni guidate, nessun account</td><td>Quattro tecniche che guidano la sessione, senza registrazione</td></tr>
+<tr><td>Calm</td><td>Molti paesaggi sonori, come pioggia e onde</td><td>Tre suoni bastano: pioggia, mare, vento</td></tr></table>
+<p style="margin-top:32px">Ho lasciato fuori account e statistiche: non servono a chi vuole solo sedersi e iniziare.</p></section>
+<section><p class="label">Prototipo</p><h2>Prima il disegno, poi il codice</h2><img src="prototipo.svg" width="1040" style="border-radius:0;mix-blend-mode:multiply" alt="Prototipo delle schermate"></section>
+<section><p class="label">Meditazioni guidate</p><h2>Ogni tecnica ha una voce che guida</h2><div class="shots"><div><img src="img/desktop-home.png" width="590" alt="Timer su computer"><p style="margin-top:20px;width:580px">La guida è un video YouTube nel player ufficiale.<br>Pausa, salti e fine del video muovono anche il timer e il sole.</p></div><div style="height:480px;width:222px;overflow:hidden;border-radius:12px"><img src="img/mobile-dettaglio.png" width="222" alt="Tecnica su telefono"></div><img src="img/mobile-guida.png" height="480" alt="Sessione guidata su telefono"></div></section>
+<section><p class="label">Struttura del progetto</p><h2>Ogni cosa nella sua cartella</h2><table><tr><th style="width:30%">Cartella</th><th>Cosa contiene</th></tr>
+<tr><td>src/components</td><td>I pezzi di interfaccia: paesaggio, pulsanti, suoni, video</td></tr>
+<tr><td>src/pages</td><td>Una pagina per ogni indirizzo del sito</td></tr>
+<tr><td>src/store</td><td>Lo stato globale e le regole del timer</td></tr>
+<tr><td>src/hooks</td><td>Gli hook personalizzati</td></tr>
+<tr><td>src/utils</td><td>Funzioni per tempo, audio e video</td></tr>
+<tr><td>src/style</td><td>Tutto lo stile, compresa la versione per mobile</td></tr>
+<tr><td>public</td><td>I testi delle tecniche in JSON e le illustrazioni</td></tr></table></section>
+<section><p class="label">Tecnologie</p><h2>Cosa ho usato e perché</h2><div class="cards"><div><h3>React Router</h3><p>Timer, tecniche, privacy e cookie sono pagine con un proprio indirizzo.</p></div><div><h3>Context API con useReducer</h3><p>Timer, suoni e guida sono condivisi tra le pagine.<br>Redux sarebbe stato troppo per un solo stato.</p></div><div><h3>React Hooks</h3><p>Sottofondo, schermo acceso, consenso e dati sono hook separati.</p></div><div><h3>Axios</h3><p>Legge le tecniche da un file JSON: i testi si cambiano senza toccare i componenti.</p></div></div></section>
+<section><p class="label">Scelte tecniche</p><h2>Quattro problemi evitati in partenza</h2><div class="cards"><div><h3>Timer lento in secondo piano</h3><p>I browser frenano le schede nascoste.<br>Calcolo il tempo dall’ora di fine, non contando i secondi.</p></div><div><h3>Campana in ritardo</h3><p>La programmo in anticipo sull’orologio audio del browser.</p></div><div><h3>File audio pesanti e con licenze</h3><p>Pioggia, mare, vento e campana sono generati dal browser con la Web Audio API.</p></div><div><h3>Dati a Google senza consenso</h3><p>YouTube si carica solo dopo il consenso, che si revoca dalla pagina Cookie.<br>Il sito non usa cookie propri.</p></div></div></section>
+<section><p class="label">Per la correzione</p><h2>Requisiti della consegna</h2><table><tr><th style="width:42%">Requisito</th><th>Dove si vede</th></tr>
+<tr><td>Timer programmabile dall’utente</td><td>DurationPicker.jsx: durate pronte o da 1 a 180 minuti</td></tr>
+<tr><td>Pausa e ripresa</td><td>TimerControls.jsx e timerReducer.js</td></tr>
+<tr><td>Immagini e testi sulla meditazione</td><td>pagine Tecniche, con quattro illustrazioni e i passi da seguire</td></tr>
+<tr><td>Interfaccia semplice</td><td>durante la sessione restano solo i comandi utili</td></tr>
+<tr><td>Design responsive</td><td>main.css, provato a 320, 375 e 1280 pixel</td></tr>
+<tr><td>Struttura organizzata</td><td>cartelle components, pages, store, hooks, utils, style</td></tr>
+<tr><td>Bonus</td><td>React Router, Axios, React Hooks, Context API</td></tr>
+<tr><td>Test</td><td>8 test automatici in timerReducer.test.js</td></tr></table></section>
+<section><p class="label">Sviluppi futuri</p><h2>Come potrei migliorare il progetto</h2><div class="cards"><div><h3>Campane a intervalli</h3><p>Un suono leggero ogni pochi minuti, per chi si distrae.</p></div><div><h3>Sessione salvata</h3><p>Oggi ricaricando la pagina la sessione si perde.</p></div><div><h3>Campana a telefono bloccato</h3><p>Se blocchi il telefono a mano, il browser può sospendere la campana.</p></div><div><h3>Guide registrate da me</h3><p>Oggi dipendono da YouTube, che può mostrare pubblicità.</p></div></div></section>
+<section class="dark" style="padding-top:190px"><p class="label">Link per la correzione</p><h2 style="margin-bottom:20px">Repository GitHub (codice sorgente e README)</h2><p style="font-size:30px;margin-bottom:36px"><a href="https://github.com/masterx567/attimia">https://github.com/masterx567/attimia</a></p><p class="pill">Grazie!</p></section>
+</body></html>
